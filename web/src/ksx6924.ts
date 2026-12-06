@@ -7,6 +7,16 @@ export const KSX6924_AIDS: Record<string, string> = {
   D4100000300001: 'Snapper',
 };
 
+/** Money on the card is stored in minor units; divide by `minorUnits` for display. */
+export const ISSUER_CURRENCY: Record<string, { currency: string; minorUnits: number }> = {
+  D4100000030001: { currency: 'KRW', minorUnits: 1 },
+  D4100000140001: { currency: 'KRW', minorUnits: 1 },
+  D4100000300001: { currency: 'NZD', minorUnits: 100 },
+};
+
+/** Transaction times on KS X 6924 cards are local Korean time. */
+export const CARD_TIME_ZONE = 'Asia/Seoul';
+
 export const DUMP_FORMAT = 'tmoney-dump/1';
 
 export interface ApduExchange {
@@ -236,6 +246,8 @@ export function parseTransaction(b: Uint8Array, record: number): Transaction | n
 
 export interface DecodedCard {
   issuer: string;
+  currency: string;
+  minorUnits: number;
   aid: string;
   uid?: string;
   balance: number | null;
@@ -259,7 +271,7 @@ export function decodeDump(d: CardDump): DecodedCard {
     if (b0) purse = parsePurseInfo(b0.value);
     else warnings.push('No purse info (tag B0) in the SELECT response.');
   } catch (e) {
-    warnings.push(`Could not parse SELECT response: ${(e as Error).message}`);
+    warnings.push(`Card details couldn’t be read (${(e as Error).message}).`);
   }
 
   const transactions: Transaction[] = [];
@@ -268,7 +280,7 @@ export function decodeDump(d: CardDump): DecodedCard {
       const t = parseTransaction(hexToBytes(hex), i + 1);
       if (t) transactions.push(t);
     } catch (e) {
-      warnings.push(`Record ${i + 1}: ${(e as Error).message}`);
+      warnings.push(`Transaction record ${i + 1} couldn’t be read (${(e as Error).message}).`);
     }
   });
 
@@ -277,30 +289,27 @@ export function decodeDump(d: CardDump): DecodedCard {
   if (d.balance) {
     const b = hexToBytes(d.balance);
     if (b.length === 4) { balance = uintBE(b, 0, 4); balanceSource = 'card'; }
-    else warnings.push(`Balance response is ${b.length} bytes, expected 4.`);
+    else warnings.push(`The balance in this scan is ${b.length} bytes long instead of 4, so it couldn’t be read.`);
   }
   if (balance === null && transactions.length > 0) {
     balance = transactions[0].balanceAfter;
     balanceSource = 'last-transaction';
-    warnings.push('The card did not answer GET BALANCE, so this balance comes from the latest transaction.');
+    warnings.push('The card didn’t report its balance directly. The available balance shown is from its latest transaction.');
   }
 
-  return { issuer, aid, uid: d.uid, balance, balanceSource, purse, fciTlv, transactions, warnings };
+  const { currency, minorUnits } = ISSUER_CURRENCY[aid] ?? { currency: 'KRW', minorUnits: 1 };
+  return { issuer, currency, minorUnits, aid, uid: d.uid, balance, balanceSource, purse, fciTlv, transactions, warnings };
 }
 
 /** Accepts a dump JSON string, or fails with a readable message. */
 export function parseDumpJson(text: string): CardDump {
   let obj: unknown;
-  try { obj = JSON.parse(text); } catch { throw new Error('That isn’t valid JSON.'); }
+  const notAScan = 'This file isn’t a Veylo scan. Choose a scan file exported from the Veylo app.';
+  try { obj = JSON.parse(text); } catch { throw new Error(notAScan); }
   const d = obj as Partial<CardDump>;
-  if (!d || typeof d !== 'object') throw new Error('Expected a JSON object.');
-  if (d.format !== DUMP_FORMAT) throw new Error(`Unknown format "${d.format}", expected "${DUMP_FORMAT}".`);
+  if (!d || typeof d !== 'object' || d.format !== DUMP_FORMAT) throw new Error(notAScan);
   if (typeof d.aid !== 'string' || typeof d.fci !== 'string' || !Array.isArray(d.records)) {
-    throw new Error('The dump is missing aid, fci or records.');
+    throw new Error('This scan file is incomplete. Scan the card again and export a new file.');
   }
   return d as CardDump;
-}
-
-export function formatKrw(n: number): string {
-  return new Intl.NumberFormat('ko-KR', { style: 'currency', currency: 'KRW' }).format(n);
 }

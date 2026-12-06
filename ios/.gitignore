@@ -1,6 +1,0 @@
-*.xcodeproj
-Veylo/Info.plist
-Veylo/Veylo.entitlements
-DerivedData
-xcuserdata
-.build

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Placeholder mark until the commissioned Veylo symbol is delivered. -->
+  <rect width="32" height="32" rx="7" fill="#111C2C"/>
+  <path d="M9 9.5 L16 22.5" stroke="#F4F3EF" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+  <path d="M23 9.5 L16 22.5" stroke="#BCEBD2" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+</svg>
