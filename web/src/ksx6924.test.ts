@@ -53,6 +53,7 @@ describe('decodeDump', () => {
   it('decodes the sample end to end', () => {
     const d = decodeDump(sampleDump());
     expect(d.issuer).toBe('T-money');
+    expect(d.currency).toBe('KRW');
     expect(d.balance).toBe(12450);
     expect(d.balanceSource).toBe('card');
     expect(d.warnings).toEqual([]);
@@ -69,6 +70,6 @@ describe('decodeDump', () => {
   });
   it('round-trips through JSON', () => {
     expect(parseDumpJson(JSON.stringify(sampleDump())).aid).toBe('D4100000030001');
-    expect(() => parseDumpJson('{"format":"x"}')).toThrow(/Unknown format/);
+    expect(() => parseDumpJson('{"format":"x"}')).toThrow(/isn’t a Veylo scan/);
   });
 });

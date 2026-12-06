@@ -1,6 +1,0 @@
-*.xcodeproj
-TMoneyReader/Info.plist
-TMoneyReader/TMoneyReader.entitlements
-DerivedData
-xcuserdata
-.build
