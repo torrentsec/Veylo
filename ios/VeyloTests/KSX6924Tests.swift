@@ -1,5 +1,5 @@
 import XCTest
-@testable import TMoneyReader
+@testable import Veylo
 
 // Same SYNTHETIC sample as web/src/sample.ts and the Android tests.
 final class KSX6924Tests: XCTestCase {

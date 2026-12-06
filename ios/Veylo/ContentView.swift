@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct TMoneyReaderApp: App {
+struct VeyloApp: App {
     var body: some Scene {
         WindowGroup { ContentView() }
     }
@@ -53,7 +53,7 @@ struct ContentView: View {
                     }
                 }
             }
-            .navigationTitle("T-money Reader")
+            .navigationTitle("Veylo")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .bottomBar) {

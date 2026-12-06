@@ -1,4 +1,4 @@
-package dev.tmoneyreader.ui
+package dev.veylo.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,12 +19,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.tmoneyreader.core.BalanceSource
-import dev.tmoneyreader.core.CardDump
-import dev.tmoneyreader.core.DecodedCard
-import dev.tmoneyreader.core.Tlv
-import dev.tmoneyreader.core.Transaction
-import dev.tmoneyreader.core.toHex
+import dev.veylo.core.BalanceSource
+import dev.veylo.core.CardDump
+import dev.veylo.core.DecodedCard
+import dev.veylo.core.Tlv
+import dev.veylo.core.Transaction
+import dev.veylo.core.toHex
 import java.text.NumberFormat
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
@@ -42,7 +42,7 @@ sealed interface ScanState {
 private val Accent = Color(0xFFE8452C)
 
 @Composable
-fun TMoneyTheme(content: @Composable () -> Unit) {
+fun VeyloTheme(content: @Composable () -> Unit) {
     val scheme = if (isSystemInDarkTheme()) darkColorScheme(primary = Accent) else lightColorScheme(primary = Accent)
     MaterialTheme(colorScheme = scheme, content = content)
 }
@@ -66,7 +66,7 @@ fun AppScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("T-money Reader") },
+                title = { Text("Veylo") },
                 actions = {
                     if (state is ScanState.Done) TextButton(onClick = { onShare(state.dump) }) { Text("Export") }
                 },

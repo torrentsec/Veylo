@@ -1,6 +1,6 @@
 *.xcodeproj
-TMoneyReader/Info.plist
-TMoneyReader/TMoneyReader.entitlements
+Veylo/Info.plist
+Veylo/Veylo.entitlements
 DerivedData
 xcuserdata
 .build

@@ -61,8 +61,8 @@ account**: the NFC Tag Reading capability isn't available to free accounts.
 ```bash
 cd ios
 brew install xcodegen
-xcodegen                 # generates TMoneyReader.xcodeproj, Info.plist, entitlements
-open TMoneyReader.xcodeproj
+xcodegen                 # generates Veylo.xcodeproj, Info.plist, entitlements
+open Veylo.xcodeproj
 ```
 
 In Xcode, choose your team under *Signing & Capabilities*, then run on a real device

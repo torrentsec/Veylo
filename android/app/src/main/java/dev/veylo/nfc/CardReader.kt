@@ -1,13 +1,13 @@
-package dev.tmoneyreader.nfc
+package dev.veylo.nfc
 
 import android.nfc.Tag
 import android.nfc.tech.IsoDep
-import dev.tmoneyreader.core.ApduExchange
-import dev.tmoneyreader.core.CardDump
-import dev.tmoneyreader.core.Ksx6924
-import dev.tmoneyreader.core.data
-import dev.tmoneyreader.core.sw
-import dev.tmoneyreader.core.toHex
+import dev.veylo.core.ApduExchange
+import dev.veylo.core.CardDump
+import dev.veylo.core.Ksx6924
+import dev.veylo.core.data
+import dev.veylo.core.sw
+import dev.veylo.core.toHex
 import java.io.IOException
 import java.time.Instant
 
@@ -17,7 +17,7 @@ class NotTMoneyException(message: String) : Exception(message)
  * Reads a KS X 6924 card. All commands are unauthenticated reads; nothing is written.
  * Blocking: call off the main thread (reader-mode callbacks already run on a binder thread).
  */
-object TMoneyReader {
+object CardReader {
     private const val SW_OK = 0x9000
     private const val MAX_RECORDS = 50
 

@@ -1,4 +1,4 @@
-package dev.tmoneyreader
+package dev.veylo
 
 import android.content.Intent
 import android.nfc.NfcAdapter
@@ -11,14 +11,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import dev.tmoneyreader.core.CardDump
-import dev.tmoneyreader.core.Ksx6924
-import dev.tmoneyreader.core.toJson
-import dev.tmoneyreader.nfc.NotTMoneyException
-import dev.tmoneyreader.nfc.TMoneyReader
-import dev.tmoneyreader.ui.AppScreen
-import dev.tmoneyreader.ui.ScanState
-import dev.tmoneyreader.ui.TMoneyTheme
+import dev.veylo.core.CardDump
+import dev.veylo.core.Ksx6924
+import dev.veylo.core.toJson
+import dev.veylo.nfc.NotTMoneyException
+import dev.veylo.nfc.CardReader
+import dev.veylo.ui.AppScreen
+import dev.veylo.ui.ScanState
+import dev.veylo.ui.VeyloTheme
 import java.io.IOException
 import java.util.concurrent.Executors
 
@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity(), NfcAdapter.ReaderCallback {
         nfc = NfcAdapter.getDefaultAdapter(this)
         intent?.let(::handleLaunchIntent)
         setContent {
-            TMoneyTheme {
+            VeyloTheme {
                 AppScreen(
                     state = state,
                     nfcAvailable = nfc != null,
@@ -76,7 +76,7 @@ class MainActivity : ComponentActivity(), NfcAdapter.ReaderCallback {
     override fun onTagDiscovered(tag: Tag) {
         runOnUiThread { state = ScanState.Reading }
         val next = try {
-            val dump = TMoneyReader.read(tag)
+            val dump = CardReader.read(tag)
             ScanState.Done(dump, Ksx6924.decode(dump))
         } catch (e: NotTMoneyException) {
             ScanState.Error(e.message ?: "Not a T-money card.")

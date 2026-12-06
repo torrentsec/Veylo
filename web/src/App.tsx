@@ -6,7 +6,7 @@ import {
 import { sampleDump } from './sample';
 
 type Tab = 'balance' | 'history' | 'advanced';
-const STORAGE_KEY = 'tmoney-reader:last-dump';
+const STORAGE_KEY = 'veylo:last-dump';
 
 export default function App() {
   const [dump, setDump] = useState<CardDump | null>(() => {
@@ -33,7 +33,7 @@ export default function App() {
     <div className="page">
       <header className="top">
         <div>
-          <h1>T-money Reader</h1>
+          <h1>Veylo</h1>
           <p className="muted">Balance, history and raw data from a KS X 6924 transit card scan.</p>
         </div>
         {dump && <button className="ghost" onClick={() => setDump(null)}>Clear</button>}

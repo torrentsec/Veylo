@@ -1,7 +1,7 @@
 # Generate the Xcode project with:  brew install xcodegen && xcodegen
-name: TMoneyReader
+name: Veylo
 options:
-  bundleIdPrefix: dev.tmoneyreader
+  bundleIdPrefix: dev.veylo
   deploymentTarget:
     iOS: "16.0"
 settings:
@@ -12,23 +12,23 @@ settings:
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
 targets:
-  TMoneyReader:
+  Veylo:
     type: application
     platform: iOS
-    sources: [TMoneyReader]
+    sources: [Veylo]
     entitlements:
-      path: TMoneyReader/TMoneyReader.entitlements
+      path: Veylo/Veylo.entitlements
       properties:
         com.apple.developer.nfc.readersession.formats: [TAG]
     info:
-      path: TMoneyReader/Info.plist
+      path: Veylo/Info.plist
       properties:
-        CFBundleDisplayName: T-money Reader
+        CFBundleDisplayName: Veylo
         CFBundleShortVersionString: "0.1.0"
         CFBundleVersion: "1"
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NFCReaderUsageDescription: Reads the balance and trip history from your T-money card.
+        NFCReaderUsageDescription: Veylo reads the balance and trip history from your T-money card.
         # Core NFC only lets the app SELECT the AIDs listed here.
         com.apple.developer.nfc.readersession.iso7816.select-identifiers:
           - D4100000030001
@@ -36,18 +36,18 @@ targets:
           - D4100000300001
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.tmoneyreader.app
-  TMoneyReaderTests:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.veylo.app
+  VeyloTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [TMoneyReaderTests]
+    sources: [VeyloTests]
     dependencies:
-      - target: TMoneyReader
+      - target: Veylo
 schemes:
-  TMoneyReader:
+  Veylo:
     build:
       targets:
-        TMoneyReader: all
-        TMoneyReaderTests: [test]
+        Veylo: all
+        VeyloTests: [test]
     test:
-      targets: [TMoneyReaderTests]
+      targets: [VeyloTests]

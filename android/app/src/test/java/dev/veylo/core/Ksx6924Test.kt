@@ -1,4 +1,4 @@
-package dev.tmoneyreader.core
+package dev.veylo.core
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull

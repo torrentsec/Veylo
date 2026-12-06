@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "dev.tmoneyreader"
+    namespace = "dev.veylo"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "dev.tmoneyreader"
+        applicationId = "dev.veylo"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

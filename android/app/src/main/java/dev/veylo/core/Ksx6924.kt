@@ -1,4 +1,4 @@
-package dev.tmoneyreader.core
+package dev.veylo.core
 
 // KS X 6924 (T-money / Cashbee) decoder. Pure Kotlin, no Android imports, so it can be
 // unit-tested on the JVM. Mirrors web/src/ksx6924.ts; layouts are in docs/PROTOCOL.md.
